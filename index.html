@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Agency</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+      background: #f9f9f9;
+    }
+
+    /* Navbar */
+    header {
+      background: #023e8a;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #90e0ef;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://picsum.photos/1200/500?business') no-repeat center center/cover;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      background: #ffb703;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background: #fb8500;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #023e8a;
+    }
+
+    .section p {
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 40px;
+      color: #555;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* About */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+      text-align: left;
+    }
+
+    .about img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 10px;
+    }
+
+    .about div {
+      flex: 1;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .portfolio-grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .portfolio-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      font-style: italic;
+    }
+
+    .testimonial h4 {
+      margin-top: 15px;
+      color: #023e8a;
+      font-style: normal;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .contact-form label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .contact-form button {
+      background: #023e8a;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .contact-form button:hover {
+      background: #0077b6;
+    }
+
+    /* Footer */
+    footer {
+      background: #03045e;
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #90e0ef;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      color: #ffb703;
+    }
+
+    @media (max-width: 768px) {
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h1>Digital Agency</h1>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h2>We Build Modern Websites That Grow Your Business</h2>
+      <button>Get Started</button>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <p>We provide professional web development, SEO optimization, and data management solutions tailored to your business needs.</p>
+    <div class="services">
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Custom responsive websites with HTML, CSS, and WordPress.</p>
+      </div>
+      <div class="card">
+        <h3>SEO Optimization</h3>
+        <p>Boost your online presence with our SEO and speed optimization.</p>
+      </div>
+      <div class="card">
+        <h3>Data Management</h3>
+        <p>Accurate data entry, Excel automation, and AI-assisted tasks.</p>
+      </div>
+      <div class="card">
+        <h3>Maintenance</h3>
+        <p>Website updates, backups, and security monitoring services.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <div class="about">
+      <img src="https://picsum.photos/500/350?team" alt="Our Team">
+      <div>
+        <p>We are a passionate digital agency dedicated to creating stunning, user-friendly websites and delivering reliable data management solutions. Our mission is to help small and medium businesses establish a strong online presence and streamline their workflows with smart automation.</p>
+        <p>With years of combined experience, our team focuses on quality, innovation, and efficiency in every project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="section">
+    <h2>Our Projects</h2>
+    <div class="portfolio-grid">
+      <img src="https://picsum.photos/400/300?project1" alt="Project 1">
+      <img src="https://picsum.photos/400/300?project2" alt="Project 2">
+      <img src="https://picsum.photos/400/300?project3" alt="Project 3">
+      <img src="https://picsum.photos/400/300?project4" alt="Project 4">
+      <img src="https://picsum.photos/400/300?project6" alt="Project 6">
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"They built us a professional website that doubled our online inquiries. Highly recommended!"</p>
+        <h4>- Sarah, Startup Owner</h4>
+      </div>
+      <div class="testimonial">
+        <p>"Excellent data entry and automation services. Saved us countless hours of work."</p>
+        <h4>- John, Business Manager</h4>
+      </div>
+      <div class="testimonial">
+        <p>"SEO optimization helped our site rank higher and attract new customers quickly."</p>
+        <h4>- Emily, Marketing Director</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <div class="contact-form">
+      <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your email">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Your message"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Digital Agency. All Rights Reserved.</p>
+    <div>
+      <a href="#">Facebook</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
